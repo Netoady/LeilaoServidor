@@ -1,0 +1,13 @@
+# Classes e artefatos compilados do Java
+*.class
+*.jar
+
+# Pastas comuns de saida de compilacao
+bin/
+out/
+target/
+
+# Arquivos temporarios e logs
+*.log
+.DS_Store
+Thumbs.db
