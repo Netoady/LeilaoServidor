@@ -20,6 +20,11 @@ public class ServidorLeilao {
   private final Set<String> produtoCliente = new HashSet<>();
   private final List<TratadorCliente> clienteConectado = new ArrayList<>();
   private final Object lock = new Object();
+  private final ProcessarComando processarComando = new ProcessarComando(this);
+
+  public String processarComando (String idCliente, String comando) {
+    return processarComando.processar(idCliente, comando);
+  }
 
   
   public static void main (String[] args) {
