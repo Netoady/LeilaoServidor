@@ -1,8 +1,8 @@
 public class ProcessarComando {
 
-  private final ServidorLeilao servidor;
+  private final ServicoLeilao servidor;
 
-  public ProcessarComando (ServidorLeilao servidor) {
+  public ProcessarComando (ServicoLeilao servidor) {
     this.servidor = servidor;
   }
 
@@ -15,7 +15,7 @@ public class ProcessarComando {
         case "LANCE":
           return lidarLance(idCliente, partes);
         default:
-          return "ERRO | Comando Desconhecido" + acao;
+          return "ERRO | Comando Desconhecido: " + acao;
       }
     }
 

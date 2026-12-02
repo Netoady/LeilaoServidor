@@ -7,13 +7,15 @@ import java.net.Socket;
 public class TratadorCliente implements Runnable {
 
   private final Socket socket;
+  private final ProcessarComando processador;
   private final ServidorLeilao servidor;
   private final String idCliente;
   private PrintWriter saida;
 
-  public TratadorCliente (Socket socket, ServidorLeilao servidor) {
+  public TratadorCliente (Socket socket, ServidorLeilao servidor, ProcessarComando processador) {
     this.socket = socket;
     this.servidor = servidor;
+    this.processador = processador;
     this.idCliente = socket.getInetAddress().getHostAddress() + ":" + socket.getPort();
   }
 
@@ -57,7 +59,7 @@ public class TratadorCliente implements Runnable {
           enviarMensagem ("ATE LOGO | Conexao Encerrada");
           break;
         }
-        String resposta = servidor.processarComando(idCliente, comando);
+        String resposta = processador.processar(idCliente, comando);
         enviarMensagem (resposta);
       }
     } catch (IOException e) {
