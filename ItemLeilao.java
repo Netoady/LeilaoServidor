@@ -5,14 +5,20 @@ public class ItemLeilao {
   private final double valorInicial;
   private double maiorLance;
   private String vencedorAtualId;
+  private final double valorAlvo;
+  private boolean encerrado;
+  private int versaoLance;
 
-  public ItemLeilao (int id, String nome, String donoId, double valorInicial) {
+  public ItemLeilao (int id, String nome, String donoId, double valorInicial, double valorAlvo) {
     this.id = id;
     this.nome = nome;
     this.donoId = donoId;
     this.valorInicial = valorInicial;
     this.maiorLance = valorInicial;
     this.vencedorAtualId = null;
+    this.valorAlvo = valorAlvo;
+    this.encerrado = false;
+    this.versaoLance = 0;
   }
 
   public int getId() {
@@ -35,7 +41,31 @@ public class ItemLeilao {
     return vencedorAtualId;
   }
 
+  public double getValorAlvo() {
+    return valorAlvo;
+  }
+
+  public boolean isEncerrado() {
+    return encerrado;
+  }
+
+  public void marcarEncerrado() {
+    this.encerrado = true;
+  }
+
+  public int getVersaoLance() {
+    return versaoLance;
+  }
+
+  public boolean valorAlvoAtingido() {
+    return !encerrado && vencedorAtualId != null && maiorLance >=valorAlvo;
+  }
+
   public boolean aplicarLance(String idCliente, double valorOferta) {
+    if (encerrado) {
+      return encerrado;
+    }
+
     if (idCliente == null || idCliente.equals(donoId)) {
       return false;
     }
@@ -44,6 +74,7 @@ public class ItemLeilao {
     }
     this.maiorLance = valorOferta;
     this.vencedorAtualId = idCliente;
+    this.versaoLance++;
     return true;
   }
 

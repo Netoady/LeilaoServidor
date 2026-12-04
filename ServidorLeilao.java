@@ -10,7 +10,7 @@ public class ServidorLeilao {
 
   private final int Porta = 12345;
   private final List<TratadorCliente> clienteConectado = new ArrayList<>();
-  private final ServicoLeilao servicoLeilao = new ServicoLeilao();
+  private final ServicoLeilao servicoLeilao = new ServicoLeilao(this::broadcast);
   private final ProcessarComando processador = new ProcessarComando(servicoLeilao);
   private final Object lock = new Object();
   
@@ -19,6 +19,16 @@ public class ServidorLeilao {
   public static void main (String[] args) {
     new ServidorLeilao().iniciar();
   }
+
+  public void broadcast(String mensagem) {
+        List<TratadorCliente> copiaClientes;
+        synchronized(lock) {
+          copiaClientes = new ArrayList<>(clienteConectado);
+        }
+        for(TratadorCliente cliente : copiaClientes) {
+          cliente.enviarMensagem(mensagem);
+        }
+      }
 
   public void removerCliente(TratadorCliente cliente) {
     if (cliente == null) {
@@ -29,6 +39,8 @@ public class ServidorLeilao {
       if (removido) {
         System.out.println("[SERVIDOR] Cliente removido da lista: " + cliente.getIdCliente());
       }
+
+      
     }
 
   }

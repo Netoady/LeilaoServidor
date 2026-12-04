@@ -20,8 +20,8 @@ public class ProcessarComando {
     }
 
     private String lidarCadastro(String idCliente, String [] partes) {
-      if (partes.length < 3) {
-        return "ERRO | Uso: CADASTRAR | Nome | ValorInicial";
+      if (partes.length < 4) {
+        return "ERRO | Uso: CADASTRAR | Nome | ValorInicial | ValorAlvo";
       }
 
       String nome = partes[1].trim();
@@ -31,7 +31,8 @@ public class ProcessarComando {
 
       try {
         double valorInicial = Double.parseDouble(partes[2].trim().replace(",","."));
-        return servidor.cadastrarProduto(idCliente, nome, valorInicial);
+        double valorAlvo = Double.parseDouble(partes[3].trim().replace(",","."));
+        return servidor.cadastrarProduto(idCliente, nome, valorInicial, valorAlvo);
       } catch (NumberFormatException e) {
           return "ERRO | Valor inicial inválido.";
       }
