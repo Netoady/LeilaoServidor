@@ -63,7 +63,7 @@ public class ItemLeilao {
 
   public boolean aplicarLance(String idCliente, double valorOferta) {
     if (encerrado) {
-      return encerrado;
+      return false;
     }
 
     if (idCliente == null || idCliente.equals(donoId)) {

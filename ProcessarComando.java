@@ -8,11 +8,11 @@ public class ProcessarComando {
 
   private String despacharAcao(String idCliente, String acao, String [] partes) {
       switch (acao) {
-        case "CADASTRAR":
+        case "1":
           return lidarCadastro(idCliente, partes);
-        case "LISTAR":
+        case "2":
           return servidor.listarProdutos();
-        case "LANCE":
+        case "3":
           return lidarLance(idCliente, partes);
         default:
           return "ERRO | Comando Desconhecido: " + acao;
@@ -21,7 +21,7 @@ public class ProcessarComando {
 
     private String lidarCadastro(String idCliente, String [] partes) {
       if (partes.length < 4) {
-        return "ERRO | Uso: CADASTRAR | Nome | ValorInicial | ValorAlvo";
+        return "ERRO | Uso: 1 | Nome | ValorInicial | ValorAlvo";
       }
 
       String nome = partes[1].trim();
@@ -34,13 +34,13 @@ public class ProcessarComando {
         double valorAlvo = Double.parseDouble(partes[3].trim().replace(",","."));
         return servidor.cadastrarProduto(idCliente, nome, valorInicial, valorAlvo);
       } catch (NumberFormatException e) {
-          return "ERRO | Valor inicial inválido.";
+          return "ERRO | Valor inicial ou valor alvo inválido.";
       }
     }
 
     private String lidarLance (String idCliente, String[] partes) {
       if (partes.length < 3) {
-        return "ERRO | Uso: LANCE | IdItem | Valor";
+        return "ERRO | Uso: 3 | IdItem | Valor";
       }
 
       try {

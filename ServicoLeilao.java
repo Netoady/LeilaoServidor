@@ -89,7 +89,7 @@ public class ServicoLeilao {
         item.marcarEncerrado();
         mensagemEnviar = "ENCERRADO | Dou-lhe três! Vendido!! Produto " + item.getNome()
         + " pertence ao cliente " + item.getVencedorAtualId()
-        + "pelo valor " + item.getMaiorLance() + ". Leilao encerrado!";
+        + " pelo valor " + item.getMaiorLance() + ". Leilao encerrado!";
       }
     }
 
