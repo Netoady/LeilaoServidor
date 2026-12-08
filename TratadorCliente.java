@@ -12,11 +12,11 @@ public class TratadorCliente implements Runnable {
   private final String idCliente;
   private PrintWriter saida;
 
-  public TratadorCliente (Socket socket, ServidorLeilao servidor, ProcessarComando processador) {
+  public TratadorCliente (Socket socket, ServidorLeilao servidor, ProcessarComando processador, String idCliente) {
     this.socket = socket;
     this.servidor = servidor;
     this.processador = processador;
-    this.idCliente = socket.getInetAddress().getHostAddress() + ":" + socket.getPort();
+    this.idCliente = idCliente;
   }
 
   public String getIdCliente () {

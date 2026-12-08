@@ -32,9 +32,21 @@ public class ServicoLeilao {
       }
 
       StringBuilder sb = new StringBuilder("OK | ITENS");
+      int ativos = 0;
+
       for (ItemLeilao item : itens.values()) {
-        sb.append(" || ").append(item.toString());
+        if (!item.isEncerrado()) {
+          sb.append(" || ").append(item.toString());
+          ativos++;
+
+        }
+        
       }
+
+      if (ativos == 0){
+        return "OK | Nenhum produto ativo no leilao no momento";
+      }
+
       return sb.toString();
     }
   }
@@ -43,6 +55,9 @@ public class ServicoLeilao {
     if (valorInicial < 0 || valorAlvo <= 0 || valorAlvo < valorInicial) {
       return "ERRO | Valores invalidos: verifiquem valor inicial e valor alvo.";
     }
+
+    String mensagemBroadcast = null;
+    String respostaSucesso = null;
 
     synchronized (lock) {
       if (itens.size() >= MAX_PRODUTOS) {
@@ -62,8 +77,16 @@ public class ServicoLeilao {
         leilaoIniciado = true;
       }
 
-      return "OK | Produto cadastrado com ID " + id + ": " + nome + " (Alvo: " + valorAlvo + ")";
+      mensagemBroadcast = "NOVO ITEM | Item #" + id + " (" + nome + ") cadastrado por " + idCliente + " | Inicial: " + valorInicial + " | Alvo: " + valorAlvo;
+      respostaSucesso = "OK | Produto cadastrado com ID " + id + ": " + nome + " (Alvo: " + valorAlvo + ")";
+
     }
+
+    if (mensagemBroadcast != null && notificador != null) {
+      notificador.accept(mensagemBroadcast);
+    }
+
+    return respostaSucesso;
   }
 
   private void agendarContagemItem(int idItem, int versaoEsperada) {

@@ -3,6 +3,7 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
 
 
 
@@ -12,12 +13,17 @@ public class ServidorLeilao {
   private final List<TratadorCliente> clienteConectado = new ArrayList<>();
   private final ServicoLeilao servicoLeilao = new ServicoLeilao(this::broadcast);
   private final ProcessarComando processador = new ProcessarComando(servicoLeilao);
+  private final AtomicInteger contadorClientes = new AtomicInteger(0);
   private final Object lock = new Object();
   
 
   
   public static void main (String[] args) {
     new ServidorLeilao().iniciar();
+  }
+
+  public String gerarIdCliente() {
+    return "Cliente " + contadorClientes.incrementAndGet();
   }
 
   public void broadcast(String mensagem) {
@@ -54,7 +60,8 @@ public class ServidorLeilao {
         Socket socketCliente = serverSocket.accept();
         System.out.println ("SERVIDOR Conexao aceita: " + socketCliente.getInetAddress().getHostAddress());
 
-        TratadorCliente tratador = new TratadorCliente(socketCliente, this, processador);
+        String idCliente = gerarIdCliente();
+        TratadorCliente tratador = new TratadorCliente(socketCliente, this, processador, idCliente);
         synchronized (lock) {
           clienteConectado.add (tratador);
         }
